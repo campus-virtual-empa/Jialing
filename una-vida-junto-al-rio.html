@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una vida junto al río: El arte de Chen Jialing</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 12px;
+    background: #121212;
+    color: #f1f1f1;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .vimeo-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .vimeo-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    z-index: 1;
+  }
+
+  /* Botón flotante monocromático y sutil */
+  .btn-fs-flotante {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2147483647;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 15, 15, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.76rem;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    opacity: 0.55;
+    outline: none;
+    transition: opacity 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+
+  .vimeo-wrapper:hover .btn-fs-flotante {
+    opacity: 0.85;
+  }
+
+  .btn-fs-flotante:hover {
+    opacity: 1 !important;
+    background: rgba(28, 28, 28, 0.78);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  .btn-fs-flotante:active {
+    transform: scale(0.97);
+  }
+
+  .btn-fs-flotante svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+  }
+
+  /* Capa de subtítulos en español */
+  .subtitulo-es {
+    position: absolute;
+    bottom: 13.5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96%;
+    text-align: center;
+    pointer-events: none;
+    z-index: 2147483646;
+  }
+
+  .subtitulo-es span {
+    display: inline-block;
+    background: transparent;
+    color: #ffffff;
+    font-size: clamp(0.58rem, 1.65vw, 0.82rem);
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.35s ease-out;
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.98),
+      0 0 5px rgba(0, 0, 0, 0.95),
+      1px 1px 1px rgba(0, 0, 0, 0.95);
+  }
+
+  .subtitulo-es span.visible {
+    opacity: 1;
+    transition: opacity 0.12s ease-in;
+  }
+
+  .subtitulo-es em {
+    font-style: italic;
+  }
+
+  /* Modo Pantalla Completa Nativa */
+  .vimeo-wrapper:fullscreen,
+  .vimeo-wrapper:-webkit-full-screen {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    border-radius: 0;
+  }
+
+  .vimeo-wrapper:fullscreen .subtitulo-es span,
+  .vimeo-wrapper:-webkit-full-screen .subtitulo-es span {
+    font-size: clamp(0.95rem, 1.85vw, 1.45rem);
+  }
+
+  /* Modo Pantalla Completa Simulada (iPhone / Safari) */
+  .vimeo-wrapper.fs-simulado {
+    position: fixed;
+    inset: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    aspect-ratio: auto;
+    border-radius: 0;
+    z-index: 999999;
+  }
+
+  .vimeo-wrapper.fs-simulado .subtitulo-es span {
+    font-size: clamp(0.90rem, 1.85vw, 1.40rem);
+  }
+
+  @media (max-width: 600px) {
+    body {
+      padding: 6px;
+    }
+    .btn-fs-flotante {
+      top: 8px;
+      right: 8px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="vimeo-wrapper" id="contenedor-video">
+  <iframe id="vimeo-player"
+          title="vimeo-player"
+          src="https://player.vimeo.com/video/935797924?h=9dd2d690ae"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="autoplay; picture-in-picture; clipboard-write; encrypted-media; web-share">
+  </iframe>
+
+  <button class="btn-fs-flotante" id="btn-fullscreen" type="button" title="Pantalla completa con subtítulos en español">
+    <svg id="icono-fs" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+    </svg>
+    <span id="label-fs">Pantalla completa</span>
+  </button>
+
+  <div class="subtitulo-es">
+    <span id="texto-subtitulo"></span>
+  </div>
+</div>
+
+<script src="https://player.vimeo.com/api/player.js"></script>
+<script>
+  const contenedor = document.getElementById('contenedor-video');
+  const iframe = document.getElementById('vimeo-player');
+  const cajaTexto = document.getElementById('texto-subtitulo');
+  const btnFullscreen = document.getElementById('btn-fullscreen');
+  const labelFs = document.getElementById('label-fs');
+  const iconoFs = document.getElementById('icono-fs');
+
+  // +1.0 segundo desplazado directamente en los tiempos de inicio y fin
+  const subtitulosES = [
+    { inicio: 6.0, fin: 11.0, html: "Melodía Guqin <em>Agua que fluye</em>" },
+    { inicio: 28.0, fin: 33.0, html: "Una vida junto al río" },
+    { inicio: 36.5, fin: 41.0, html: "Hangzhou es el epicentro" },
+    { inicio: 41.0, fin: 46.0, html: "del intercambio cultural chino-francés." },
+    { inicio: 46.0, fin: 54.0, html: "¿Por qué? Nuestros antiguos directores, Lin Fengmian," },
+    { inicio: 54.0, fin: 61.0, html: "Liu Haisu y Xu Beihong, fueron a estudiar a Francia." },
+    { inicio: 61.0, fin: 68.0, html: "Crecí aquí en Hangzhou" },
+    { inicio: 68.0, fin: 75.0, html: "y recibí la influencia de sus montañas y ríos." },
+    { inicio: 75.0, fin: 80.0, html: "Esa es una educación invisible." },
+    { inicio: 80.0, fin: 85.0, html: "Cuando estudiaba en Hangzhou," },
+    { inicio: 85.0, fin: 92.0, html: "viví una etapa muy dolorosa:" },
+    { inicio: 92.0, fin: 97.0, html: "mi familia pasó dificultades y mi padre falleció." },
+    { inicio: 97.0, fin: 102.0, html: "Tuve que trabajar como aprendiz," },
+    { inicio: 102.0, fin: 106.0, html: "pasé por esa experiencia." },
+    { inicio: 106.0, fin: 112.0, html: "Luego el Estado lanzó una beca para familias humildes." },
+    { inicio: 112.0, fin: 121.0, html: "Al oírlo me alegré mucho; fue como un salvavidas." },
+    { inicio: 121.0, fin: 127.0, html: "Hay muchas escuelas en Hangzhou," },
+    { inicio: 127.0, fin: 132.0, html: "pero yo quería entrar a la secundaria de Bellas Artes." },
+    { inicio: 132.0, fin: 137.0, html: "¿Quiénes enseñaban allí? Li Shutong," },
+    { inicio: 137.0, fin: 141.0, html: "el gran escritor Lu Xun, entre otros." },
+    { inicio: 141.0, fin: 148.0, html: "¿Y quiénes fueron sus alumnos? Pan Tianshou, Feng Zikai..." },
+    { inicio: 148.0, fin: 156.0, html: "Al terminar la secundaria básica quise entrar a la preparatoria," },
+    { inicio: 156.0, fin: 161.0, html: "pero me presenté al examen y no logré ingresar." },
+    { inicio: 161.0, fin: 167.0, html: "Fue un golpe duro para mí y no me resigné." },
+    { inicio: 167.0, fin: 174.0, html: "Mi tutor y mi maestro de pintura me trataban muy bien." },
+    { inicio: 174.0, fin: 178.0, html: "Mi tutor me dijo: «No te desanimes," },
+    { inicio: 178.0, fin: 181.0, html: "todavía te queda una oportunidad»." },
+    { inicio: 181.0, fin: 189.0, html: "Postulé a la Universidad de Bellas Artes de Zhejiang e ingresé." },
+    { inicio: 189.0, fin: 197.0, html: "Estudié cinco años allí, de 1958 a 1963." },
+    { inicio: 197.0, fin: 204.0, html: "Habían acabado las campañas y aún no empezaba la Revolución Cultural." },
+    { inicio: 204.0, fin: 211.0, html: "Además, el director de la academia era Pan Tianshou." },
+    { inicio: 211.0, fin: 219.0, html: "Luego otra medida política me llevó a Shanghái," },
+    { inicio: 219.0, fin: 230.0, html: "porque allí faltaba un profesor de figura humana moderna." },
+    { inicio: 230.0, fin: 236.0, html: "En Shanghái mirabas el Hotel Internacional hacia arriba" },
+    { inicio: 236.0, fin: 243.0, html: "y sentías que se te caía el sombrero." },
+    { inicio: 243.0, fin: 249.0, html: "Me sentí muy afortunado de vivir esa época." },
+    { inicio: 249.0, fin: 255.0, html: "Había otro gran maestro, el profesor Lu Yanshao." },
+    { inicio: 255.0, fin: 267.0, html: "Cuando descansaba de sus clases de paisaje, íbamos a pedirle:" },
+    { inicio: 267.0, fin: 273.0, html: "«Maestro, ¿nos muestra cómo pinta un pino?»" },
+    { inicio: 273.0, fin: 279.0, html: "«¿Cómo pinta las nubes o el agua?» Él era muy generoso:" },
+    { inicio: 279.0, fin: 285.0, html: "tomaba un papel xuan y pintaba en el momento." },
+    { inicio: 285.0, fin: 292.0, html: "No imaginan la huella profunda que dejó en mí. ¿Por qué?" },
+    { inicio: 292.0, fin: 301.0, html: "Comprendí que el arte debe disfrutarse así, con alegría." },
+    { inicio: 301.0, fin: 307.0, html: "Por eso el arte es tan libre y expresivo." },
+    { inicio: 307.0, fin: 313.0, html: "Mi formación es inseparable de Lu Yanshao" },
+    { inicio: 313.0, fin: 319.0, html: "y del director Pan Tianshou." },
+    { inicio: 319.0, fin: 324.0, html: "Pan Tianshou representaba todo un sistema educativo." },
+    { inicio: 324.0, fin: 331.0, html: "La Academia de Zhejiang me resolvió la técnica." },
+    { inicio: 331.0, fin: 341.0, html: "Y en Shanghái, Lu Yanshao me abrió el camino del método." },
+    { inicio: 341.0, fin: 348.0, html: "Hoy, pasados los ochenta años, integro técnica y método" },
+    { inicio: 348.0, fin: 355.0, html: "para alcanzar el plano del «Dao», el espíritu del arte." },
+    { inicio: 355.0, fin: 361.0, html: "En el 60.º aniversario de los lazos China-Francia," },
+    { inicio: 361.0, fin: 372.0, html: "tuve la oportunidad de ir a Francia para este intercambio." },
+    { inicio: 372.0, fin: 379.0, html: "Es una gran suerte. Acordamos usar el agua" },
+    { inicio: 379.0, fin: 386.0, html: "como medio natural para presentar la obra." },
+    { inicio: 386.0, fin: 392.0, html: "Francia es una nación extraordinaria, de gran sensibilidad estética." },
+    { inicio: 392.0, fin: 401.0, html: "Lo más importante es dialogar en el plano del espíritu." },
+    { inicio: 401.0, fin: 409.0, html: "Mi propuesta reúne cuatro artes: seda, porcelana, caligrafía y pintura." },
+    { inicio: 409.0, fin: 415.0, html: "Estos cuatro lenguajes representan la esencia" },
+    { inicio: 415.0, fin: 421.0, html: "del arte y la cultura de la nación china." },
+    { inicio: 421.0, fin: 427.0, html: "El agua es la fuente de la vida;" },
+    { inicio: 427.0, fin: 433.0, html: "con el agua buscamos compartir bondad y belleza." },
+    { inicio: 433.0, fin: 439.0, html: "El primer eje es el agua, en concreto la tinta aguada." },
+    { inicio: 439.0, fin: 443.0, html: "El segundo eje es la porcelana." },
+    { inicio: 443.0, fin: 448.0, html: "La porcelana es la cultura del fuego." },
+    { inicio: 448.0, fin: 453.0, html: "El fuego funda la civilización y el agua funda la vida." },
+    { inicio: 453.0, fin: 461.0, html: "Mis dos grandes vasijas no tienen precedentes," },
+    { inicio: 461.0, fin: 468.0, html: "porque no están hechas a máquina, sino a mano." },
+    { inicio: 468.0, fin: 477.0, html: "Tras incontables fallos, muy pocas salen perfectas." },
+    { inicio: 477.0, fin: 483.0, html: "Hay mucho descarte en el proceso. Su formato" },
+    { inicio: 483.0, fin: 492.0, html: "es monumental: en el oficio las llaman piezas «extra-grandes»." },
+    { inicio: 492.0, fin: 496.0, html: "Son muy difíciles de lograr." },
+    { inicio: 496.0, fin: 503.0, html: "El tercer eje es la seda. ¿Por qué incluir la seda?" },
+    { inicio: 503.0, fin: 517.0, html: "Filosóficamente, simboliza un estadio superior de la civilización." },
+    { inicio: 517.0, fin: 524.0, html: "El tapiz «kesi» era exclusivo de la realeza;" },
+    { inicio: 524.0, fin: 531.0, html: "el pueblo común no podía costearlo." },
+    { inicio: 531.0, fin: 539.0, html: "Por su tejido discontinuo es la escultura de la seda." },
+    { inicio: 539.0, fin: 546.0, html: "Dice el proverbio: «Una pulgada de kesi vale una de oro»." },
+    { inicio: 546.0, fin: 555.0, html: "¿Y por qué exhibir también la caligrafía?" },
+    { inicio: 555.0, fin: 569.0, html: "Porque es la raíz de nuestra cultura. Todos empezaron dibujando," },
+    { inicio: 569.0, fin: 577.0, html: "y luego esos dibujos se volvieron signos, escritura y civilización." },
+    { inicio: 577.0, fin: 584.0, html: "Pero solo China mantuvo la escritura ideográfica:" },
+    { inicio: 584.0, fin: 594.0, html: "del dibujo pasó al hueso oracular, al bronce y al sello." },
+    { inicio: 594.0, fin: 605.0, html: "Luego evolucionó a los estilos clerical, regular y cursivo." },
+    { inicio: 605.0, fin: 616.0, html: "Esta evolución propia es única de China." },
+    { inicio: 616.0, fin: 624.0, html: "Cada carácter chino es en sí mismo una pintura." },
+    { inicio: 624.0, fin: 634.0, html: "Como nació de la imagen y se fue enriqueciendo," },
+    { inicio: 634.0, fin: 642.0, html: "cada carácter posee composición, superficie, vacío y estructura:" },
+    { inicio: 642.0, fin: 651.0, html: "es una obra de arte en sí misma." },
+    { inicio: 651.0, fin: 661.0, html: "Mi propia caligrafía también se ha transformado." },
+    { inicio: 661.0, fin: 669.0, html: "¿Cómo? Uniendo su belleza lineal y estructural" },
+    { inicio: 669.0, fin: 678.0, html: "con mi tinta aguada y la riqueza de mis materiales." },
+    { inicio: 678.0, fin: 686.0, html: "Así cobra un carácter muy contemporáneo," },
+    { inicio: 686.0, fin: 696.0, html: "ganando ritmo, musicalidad y el juego de la tinta." },
+    { inicio: 696.0, fin: 704.0, html: "Le aporta la soltura y la libertad de la pintura." },
+    { inicio: 704.0, fin: 719.0, html: "Por eso decidí exhibir también mi caligrafía." },
+    { inicio: 719.0, fin: 727.0, html: "En resumen, esta muestra gira en torno a cuatro ejes;" },
+    { inicio: 727.0, fin: 733.0, html: "el arte de Chen Jialing consiste en jugar con el agua," },
+    { inicio: 733.0, fin: 742.0, html: "con el fuego, con la línea y con la seda: los «cuatro juegos»." },
+    { inicio: 742.0, fin: 751.0, html: "Y a esos cuatro juegos se suma un quinto elemento: el cambio." },
+    { inicio: 751.0, fin: 759.0, html: "Mi obra ya no es tradicional, sino moderna;" },
+    { inicio: 759.0, fin: 768.0, html: "es lo que la estética llama «transformación creativa»." },
+    { inicio: 768.0, fin: 776.0, html: "Debemos transformarnos para encarnar el espíritu de la época" },
+    { inicio: 776.0, fin: 786.0, html: "y expresar la evolución y creatividad del artista actual." }
+  ];
+
+  const PATH_EXPANDIR = '<path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>';
+  const PATH_CONTRAER = '<path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>';
+
+  let ultimoHtml = "";
+
+  function actualizarSubtitulo(segundos) {
+    const tiempo = Number(segundos);
+    if (isNaN(tiempo)) return;
+
+    const lineaActiva = subtitulosES.find(
+      sub => tiempo >= sub.inicio && tiempo <= sub.fin
+    );
+
+    if (lineaActiva) {
+      if (ultimoHtml !== lineaActiva.html) {
+        cajaTexto.innerHTML = lineaActiva.html;
+        ultimoHtml = lineaActiva.html;
+      }
+      cajaTexto.classList.add('visible');
+    } else {
+      cajaTexto.classList.remove('visible');
+      ultimoHtml = "";
+    }
+  }
+
+  let player = null;
+
+  function iniciarVimeo() {
+    if (typeof Vimeo === 'undefined' || !Vimeo.Player) return;
+    player = new Vimeo.Player(iframe);
+
+    player.on('timeupdate', function(data) {
+      if (data && typeof data.seconds === 'number') {
+        actualizarSubtitulo(data.seconds);
+      }
+    });
+
+    setInterval(() => {
+      if (!player) return;
+      player.getPaused().then(pausado => {
+        if (!pausado) {
+          player.getCurrentTime().then(seg => actualizarSubtitulo(seg)).catch(() => {});
+        }
+      }).catch(() => {});
+    }, 250);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarVimeo);
+  } else {
+    iniciarVimeo();
+  }
+
+  function actualizarEstadoBoton(enPantallaCompleta) {
+    if (enPantallaCompleta) {
+      labelFs.textContent = "Salir";
+      iconoFs.innerHTML = PATH_CONTRAER;
+    } else {
+      labelFs.textContent = "Pantalla completa";
+      iconoFs.innerHTML = PATH_EXPANDIR;
+    }
+  }
+
+  btnFullscreen.addEventListener('click', () => {
+    btnFullscreen.blur();
+    const estaEnFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement || contenedor.classList.contains('fs-simulado'));
+
+    if (!estaEnFs) {
+      if (contenedor.requestFullscreen) {
+        contenedor.requestFullscreen()
+          .then(() => actualizarEstadoBoton(true))
+          .catch(() => {
+            contenedor.classList.add('fs-simulado');
+            actualizarEstadoBoton(true);
+          });
+      } else if (contenedor.webkitRequestFullscreen) {
+        contenedor.webkitRequestFullscreen();
+        actualizarEstadoBoton(true);
+      } else {
+        contenedor.classList.add('fs-simulado');
+        actualizarEstadoBoton(true);
+      }
+    } else {
+      contenedor.classList.remove('fs-simulado');
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else if (document.webkitFullscreenElement) {
+        document.webkitExitFullscreen();
+      }
+      actualizarEstadoBoton(false);
+    }
+  });
+
+  document.addEventListener('fullscreenchange', () => {
+    const activo = Boolean(document.fullscreenElement);
+    if (!activo) contenedor.classList.remove('fs-simulado');
+    actualizarEstadoBoton(activo);
+    if (player) {
+      player.getCurrentTime().then(seg => actualizarSubtitulo(seg)).catch(() => {});
+    }
+  });
+</script>
+
+</body>
+</html>
